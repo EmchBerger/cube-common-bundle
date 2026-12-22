@@ -4,14 +4,14 @@ namespace CubeTools\CubeCommonBundle\Subscriptions\Message;
 use CubeTools\CubeCommonBundle\Subscriptions\Reports\AbstractReport;
 use Symfony\Component\Mime\Message;
 use Symfony\Component\Templating\EngineInterface;
-use Symfony\Component\Translation\TranslatorInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class ContentGenerator
 {
     /**
      * @var string name of template responsible for creating email body
      */
-    protected $bodyTemplate = 'CubeToolsCubeCommonBundle:Emails:subscriptionMessageContent.html.twig';
+    protected $bodyTemplate = '@CubeToolsCubeCommon/Emails/subscriptionMessageContent.html.twig';
 
     /**
      * @var \Symfony\Component\Templating\EngineInterface
@@ -19,7 +19,7 @@ class ContentGenerator
     protected $templatingEngine;
 
     /**
-     * @var \Symfony\Component\Translation\TranslatorInterface
+     * @var \Symfony\Contracts\Translation\TranslatorInterface
      */
     protected $translator;
 
