@@ -1,3 +1,27 @@
 <?php
 
-return require __DIR__.'/vendor/cubetools/cube-common-develop/src/CodeStyle/php_cs_cube.php';
+$finder = PhpCsFixer\Finder::create()
+    ->exclude('vendor')
+    ->exclude('cache')
+    ->exclude('logs')
+    ->exclude('var')
+    ->in('src')
+    ->append(array('.php_cs.dist'))
+;
+
+if (is_dir('tests')) {
+    $finder->in('tests');
+}
+
+return (new PhpCsFixer\Config('Cubetools Standard'))
+    ->setRules(array(
+        '@Symfony' => true,
+        'binary_operator_spaces' => array(
+            'align_double_arrow' => null,
+            'align_equals' => null,
+        ),
+        'no_unused_imports' => true,
+    ))
+    ->setFinder($finder)
+    ->setCacheFile('vendor/.php_cs.cache')
+;

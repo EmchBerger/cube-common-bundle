@@ -55,7 +55,7 @@ class FilterDataTest extends TestCase
         } catch (BadRequestHttpException $e) {
             $this->assertTrue(true);
         } catch (\Error $e) {
-            $this->assertContains('BadRequest', $e->getMessage()); // when class not here
+            $this->assertNotSame(false, strpos($e->getMessage(), 'BadRequest')); // when class not here
         }
     }
 

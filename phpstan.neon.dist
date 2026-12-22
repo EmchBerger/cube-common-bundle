@@ -8,7 +8,7 @@ parameters:
       - src/
       - tests/
     bootstrapFiles:
-      - vendor/cubetools/cube-common-develop/src/CodeStyle/PhpStanDummy/LoadFallbackClasses.php
+      - phpstan/LoadFallbackClasses.php
 
     ignoreErrors:
         # because of classes very likely not loaded in bundle

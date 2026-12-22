@@ -1,11 +1,58 @@
 <?xml version="1.0"?>
 <ruleset name="cube">
     <description>Coding style for cube tools, based on the one for Symfony2.</description>
-    <rule ref="./vendor/cubetools/cube-common-develop/src/CodeStyle/phpcs_cube.xml"/>
+    <rule ref="./vendor/escapestudios/symfony2-coding-standard/Symfony2/ruleset.xml">
+        <exclude name="PEAR.Functions.FunctionCallSignature"/>
+    </rule>
 
     <config name="severity" value="2"/>
 
+    <rule ref="Symfony2.Commenting.FunctionComment.Missing">
+        <type>warning</type>
+    </rule>
+    <rule ref="Symfony2.Commenting.FunctionComment.MissingParamTag">
+        <type>warning</type>
+    </rule>
+    <rule ref="Symfony2.Commenting.FunctionComment.MissingReturn">
+        <type>warning</type>
+    </rule>
+    <rule ref="Symfony2.Commenting.ClassComment.Missing">
+        <type>warning</type>
+        <severity>3</severity>
+    </rule>
+
+    <rule ref="Zend.NamingConventions.ValidVariableName.NotCamelCaps">
+        <type>warning</type>
+    </rule>
+
+    <rule ref="Symfony2.Functions.ScopeOrder.Invalid">
+        <type>warning</type>
+    </rule>
+
+    <rule ref="Squiz.Strings.ConcatenationSpacing">
+        <properties>
+            <property name="ignoreNewlines" value="true"/>
+        </properties>
+    </rule>
+
+    <rule ref="Squiz.Operators.ValidLogicalOperators"/>
+
+    <rule ref="PEAR.Functions.ValidDefaultValue.NotAtEnd">
+        <type>warning</type>
+    </rule>
+
+    <rule ref="PSR2.Methods.FunctionCallSignature">
+        <properties>
+            <property name="allowMultipleArguments" value="false"/>
+        </properties>
+    </rule>
+    <rule ref="PSR2.Methods.FunctionCallSignature.Indent">
+        <type>warning</type>
+    </rule>
+
     <exclude-pattern>*/vendor/</exclude-pattern>
+    <exclude-pattern>*/web/bundles/</exclude-pattern>
+    <exclude-pattern>*/app/cache/*</exclude-pattern>
 
     <config name="ignore_warnings_on_exit" value="1"/>
 </ruleset>

@@ -52,7 +52,7 @@ class FilterSessionHelperTest extends FormIntegrationTestCase // this class has 
         $mockCbk = $this->getMockBuilder(\stdClass::class)->setMethods(array('cbk'))->getMock();
         $mockCbk->expects($this->once())->method('cbk')->with(
             $this->equalTo($mSess),
-            $this->contains($pageName.'_filter')
+            $this->equalTo(array($pageName.'_filter', $pageName.'_filter_Hash'))
         );
         $filter['g'] = 'gg';
         FilterSessionHelper::setFilterDataToSession($mSess, $pageName, $filter, array($mockCbk, 'cbk'));
@@ -96,6 +96,18 @@ class FilterSessionHelperTest extends FormIntegrationTestCase // this class has 
         $this->assertEquals(array('page' => 1, 'redirect' => null, 'options' => array()), $d1);
         $this->assertCount(0, $d['filter']);
 
-        $this->markTestIncomplete('TODO: test with data');
+        $submittedBuilder = $this->factory->createNamedBuilder('someFilter', get_class($type), null, array('method' => 'GET'));
+        $submittedBuilder->add('someChild');
+        $submittedBuilder->setRequestHandler(new HttpFoundationRequestHandler());
+        $submittedForm = $submittedBuilder->getForm();
+        $submittedRequest = Request::create('/dummy/uri/', 'GET', array(
+            $submittedForm->getName() => array('someChild' => 'value'),
+        ));
+        $submittedRequest->setSession($mSes);
+
+        $submittedData = FilterSessionHelper::getFilterData($submittedRequest, $submittedForm, 'pageName_gfd', static::NO_ON_SUCCESS_KEEP_FN);
+
+        $this->assertSame('value', $submittedData['filter']['someChild']);
+        $this->assertSame(array('someChild' => 'value'), FilterSessionHelper::getFilterDataFromSession($mSes, 'pageName_gfd'));
     }
 }

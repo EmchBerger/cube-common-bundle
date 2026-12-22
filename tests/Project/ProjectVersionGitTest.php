@@ -48,13 +48,13 @@ class ProjectVersionGitTest extends \PHPUnit\Framework\TestCase
         $v = $pv->getVersionString();
         $this->assertNotEquals('', $v);
         $h = $pv->getGitHash();
-        $this->assertRegexp('/^[a-z0-9]*$/', $h);
+        $this->assertSame(1, preg_match('/^[a-z0-9]*$/', $h));
         $r = $pv->getGitRepoUrl();
         $u = $pv->getVersionUrl();
         if ('' === $r) {
             $this->markTestSkipped('origin url is not set');
         }
-        $this->assertRegexp('|^http.*'.$h.'|', $u);
+        $this->assertSame(1, preg_match('|^http.*'.$h.'|', $u));
     }
 
     /**

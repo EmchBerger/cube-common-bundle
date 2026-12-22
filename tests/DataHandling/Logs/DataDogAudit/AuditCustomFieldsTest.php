@@ -15,11 +15,18 @@ class AuditCustomFieldsTest extends TestCase
         $cfSrv->setCustomFieldLabelPrefix('1 jie ä');
         $cfSrv->setCustomFieldLabelPrefix(7);
 
-        $phpError = \PHPUnit\Framework\Error\Error::class;
-        if (!class_exists($phpError)) {
-            $phpError = 'PHPUnit_Framework_Error';
+        $warning = null;
+        set_error_handler(function ($severity, $message) use (&$warning) {
+            $warning = array($severity, $message);
+
+            return true;
+        }, E_WARNING);
+        try {
+            $cfSrv->setCustomFieldLabelPrefix(array());
+        } finally {
+            restore_error_handler();
         }
-        $this->expectException($phpError);
-        $cfSrv->setCustomFieldLabelPrefix(array());
+
+        $this->assertSame(array(E_WARNING, 'Array to string conversion'), $warning);
     }
 }

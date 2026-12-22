@@ -30,7 +30,8 @@ class FilterQueryConditionTest extends TestCase
 
         $this->assertNotEmpty($filter['v'], 'isset');   // 1 seems to be returned, so not assertTrue
         $this->assertEmpty($filter['d'], 'isset');
-        $this->assertEmpty($filter['v']['e'], 'isset subelement');
+        $this->assertFalse(isset($filter['v']['e']), 'isset subelement on scalar');
+        $this->assertEmpty($filter['b']['e'], 'isset subelement on nested condition');
 
         $this->assertTrue($filter->isActive('U'), 'isActive int');
         $this->assertFalse($filter->isActive('f'), 'isActive unset');

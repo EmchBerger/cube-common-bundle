@@ -69,7 +69,7 @@ class StringHelperTest extends TestCase
         $illegalChars = array('ä', "\01", '/'); // TODO add more chars
         foreach ($illegalChars as $c) {
             $testName = chr(rand(0x40, 0x49)).$c.chr(rand(0x40, 0x49));
-            $this->assertNotContains($c, StringHelper::sanitizeFilename($testName));
+            $this->assertSame(false, strpos(StringHelper::sanitizeFilename($testName), $c));
         }
     }
 

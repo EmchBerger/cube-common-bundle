@@ -18,7 +18,8 @@
         "symfony/ldap": "^3.0|^4.0"
     },
     "require-dev": {
-        "cubetools/cube-common-develop": "dev-development@dev",
+        "escapestudios/symfony2-coding-standard": "^2.9",
+        "friendsofphp/php-cs-fixer": "^2.0",
         "phpstan/phpstan": "^0.12.26",
         "symfony/css-selector": "^3.4|^4.0",
         "symfony/dom-crawler": "^3.3|^4.0",
@@ -39,17 +40,6 @@
     },
     "support": {
         "issues": "https://github.com/EmchBerger/CubeCommonBundle/issues/"
-    },
-    "scripts": {
-        "post-install-cmd": [
-            "@cube-post-install-update"
-        ],
-        "post-update-cmd": [
-            "@cube-post-install-update"
-        ],
-        "cube-post-install-update": [
-            "[ -d vendor/cubetools/cube-common-develop ] && vendor/cubetools/cube-common-develop/src/Workplace/netbeans_config_cube.sh"
-        ]
     },
     "config": {
         "sort-packages": true,
