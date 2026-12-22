@@ -65,7 +65,7 @@ class UserSettingsStorage
         } elseif ($this->dispatcher->hasListeners($eventName)) {
             // get default value from listener
             $event = new ValueEvent($type, $settingId);
-            $this->dispatcher->dispatch($eventName, $event);
+            $this->dispatcher->dispatch($event, $eventName);
             $ret = $event->getValue();
         } else {
             $ret = null;

@@ -2,7 +2,7 @@
 
 namespace CubeTools\CubeCommonBundle\UserSettings;
 
-use Symfony\Component\EventDispatcher\Event;
+use Symfony\Contracts\EventDispatcher\Event;
 
 /**
  * Event for reporting or getting a value.
