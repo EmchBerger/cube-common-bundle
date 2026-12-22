@@ -51,7 +51,7 @@ class FilterQueryCondition implements \ArrayAccess, \Countable
      *
      * @return bool
      */
-    public function offsetExists($name)
+    public function offsetExists($name): bool
     {
         return isset($this->filter[$name]);
     }
@@ -63,14 +63,10 @@ class FilterQueryCondition implements \ArrayAccess, \Countable
      *
      * @param string $name  name of the element
      * @param mixed  $value value to set
-     *
-     * @return mixed the value, for chaining
      */
-    public function offsetSet($name, $value)
+    public function offsetSet($name, $value): void
     {
         $this->filter[$name] = $value;
-
-        return $value;
     }
 
     /**
@@ -82,7 +78,7 @@ class FilterQueryCondition implements \ArrayAccess, \Countable
      *
      * @return mixed the value, but convert ArrayCollection to array
      */
-    public function offsetGet($name)
+    public function offsetGet($name): mixed
     {
         if (isset($this->filter[$name])) {
             return $this->toParameterValue($this->filter[$name]);
@@ -99,7 +95,7 @@ class FilterQueryCondition implements \ArrayAccess, \Countable
      *
      * @param string $name name of the element
      */
-    public function offsetUnset($name)
+    public function offsetUnset($name): void
     {
         unset($this->filter[$name]);
     }
@@ -111,7 +107,7 @@ class FilterQueryCondition implements \ArrayAccess, \Countable
      *
      * @return int number of elements
      */
-    public function count()
+    public function count(): int
     {
         return count($this->filter);
     }

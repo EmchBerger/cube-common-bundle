@@ -11,7 +11,7 @@
         }
     ],
     "require": {
-        "php": ">=5.3.3",
+        "php": ">=8.0",
         "friendsofsymfony/user-bundle": "^2.0",
         "phpoffice/phpspreadsheet": "^1.4",
         "symfony/config": "^2.7|^3.0|^4.0",

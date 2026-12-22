@@ -9,6 +9,62 @@ use PHPUnit\Framework\TestCase;
 class FilterQueryConditionTest extends TestCase
 {
     /**
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     */
+    public function testLoadingDoesNotEmitReturnTypeDeprecations()
+    {
+        $deprecations = array();
+        set_error_handler(function ($severity, $message) use (&$deprecations) {
+            if (E_DEPRECATED === $severity) {
+                $deprecations[] = $message;
+
+                return true;
+            }
+
+            return false;
+        }, E_DEPRECATED);
+
+        try {
+            new FilterQueryCondition();
+        } finally {
+            restore_error_handler();
+        }
+
+        $this->assertSame(array(), $deprecations);
+    }
+
+    public function testArrayAccessMethodsDeclareCompatibleReturnTypes()
+    {
+        $reflection = new \ReflectionClass(FilterQueryCondition::class);
+
+        $this->assertSame('bool', $reflection->getMethod('offsetExists')->getReturnType()->getName());
+        $this->assertSame('void', $reflection->getMethod('offsetSet')->getReturnType()->getName());
+        $this->assertSame('mixed', $reflection->getMethod('offsetGet')->getReturnType()->getName());
+        $this->assertSame('void', $reflection->getMethod('offsetUnset')->getReturnType()->getName());
+        $this->assertSame('int', $reflection->getMethod('count')->getReturnType()->getName());
+    }
+
+    public function testArrayAccessMethodsKeepCurrentBehavior()
+    {
+        $filter = new FilterQueryCondition(array('present' => 'value', 'null' => null));
+
+        $this->assertTrue(isset($filter['present']));
+        $this->assertFalse(isset($filter['missing']));
+        $this->assertFalse(isset($filter['null']));
+        $this->assertNull($filter['missing']);
+        $this->assertNull($filter['null']);
+        $filter->offsetSet('added', 'added');
+        $this->assertSame('added', $filter['added']);
+        $this->assertCount(3, $filter);
+
+        unset($filter['added']);
+
+        $this->assertFalse(isset($filter['added']));
+        $this->assertCount(2, $filter);
+    }
+
+    /**
      * Tests some basic functionality.
      */
     public function testBasics()
