@@ -1,6 +1,6 @@
 {% macro nearButton(btnId) %}
     {{ render(controller(
-        'CubeToolsCubeCommonBundle:ColumnSelector:nearButton',
+        'CubeTools\\CubeCommonBundle\\Controller\\ColumnSelectorController::nearButtonAction',
         {'path': app.request.getPathInfo(), 'btnId': btnId|default('')}
     )) }}
 {% endmacro %}
@@ -20,7 +20,7 @@
                 console.warn('cubecommon.js is not imported!');
             } else {
                 cs.initializeColsSelection({{ render(controller(
-                    'CubeToolsCubeCommonBundle:ColumnSelector:getTablesSettings',
+                    'CubeTools\\CubeCommonBundle\\Controller\\ColumnSelectorController::getTablesSettingsAction',
                     {'path': app.request.getPathInfo()}
                 )) }}, "{{ columnType|default('id_colXx') }}");
             }
