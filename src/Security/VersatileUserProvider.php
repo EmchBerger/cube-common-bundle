@@ -2,6 +2,7 @@
 
 namespace CubeTools\CubeCommonBundle\Security;
 
+use FOS\UserBundle\Model\UserInterface;
 use FOS\UserBundle\Security\UserProvider;
 
 /**
@@ -15,12 +16,14 @@ class VersatileUserProvider extends UserProvider
     /**
      * {@inheritdoc}
      */
-    protected function findUser($username)
+    protected function findUser($username): ?UserInterface
     {
         if ($user = $this->userManager->findUserByUsername($username)) {
             return $user;
         } elseif ($user = $this->userManager->findUserByEmail($username)) {
             return $user;
         }
+
+        return null;
     }
 }
