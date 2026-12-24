@@ -1,9 +1,9 @@
-{% spaceless -%}
+{#- -#}
     <a href="{{ path("cube_common.reportbug") }}" target="_blank" id="cube_common_bug_report_link"
        {%- if report_bug_class|default(null) %}class="{{ report_bug_class }}"{% endif %}
     >
         {{- report_bug_text|default('report bug') -}}
-    </a>
+    </a>{#- -#}
     <script> /*bug link*/ {# with javascript because window.location also contains query parameters, hash, ... -#}
         $(function () {
             function report_bug() {
@@ -22,4 +22,3 @@
             $('#cube_common_bug_report_link').click(report_bug).attr('href', '{{ path("cube_common.reportbug")~'#js' }}');
         });
     </script>
-{%- endspaceless %}
